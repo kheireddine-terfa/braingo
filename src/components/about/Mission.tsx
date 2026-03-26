@@ -52,8 +52,8 @@ export default function Mission() {
               build it with precision and care.
             </p>
             <p className="text-white/55 text-lg leading-relaxed">
-              We are based in Algeria but work with clients globally, bringing
-              North African talent and global standards to every project.
+              We work with clients globally, combining top-tier talent and
+              global standards in every project we deliver.
             </p>
           </div>
 

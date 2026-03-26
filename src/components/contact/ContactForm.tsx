@@ -16,6 +16,7 @@ const serviceOptions = [
 export default function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
+  const [submitError, setSubmitError] = useState<string | null>(null)
 
   const {
     register,
@@ -26,13 +27,34 @@ export default function ContactForm() {
 
   const onSubmit = async (data: ContactFormData) => {
     setIsSubmitting(true)
-    // Replace with your actual API call / Resend integration
-    await new Promise((res) => setTimeout(res, 1500))
-    console.log('Form data:', data)
-    setIsSubmitting(false)
-    setIsSuccess(true)
-    reset()
-    setTimeout(() => setIsSuccess(false), 5000)
+    setSubmitError(null)
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      })
+
+      if (!response.ok) {
+        const payload = await response
+          .json()
+          .catch(() => ({ error: 'Could not send your message.' }))
+        throw new Error(payload.error || 'Could not send your message.')
+      }
+
+      setIsSuccess(true)
+      reset()
+      setTimeout(() => setIsSuccess(false), 5000)
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error
+          ? error.message
+          : 'Something went wrong. Please try again.',
+      )
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const inputClass =
@@ -162,6 +184,7 @@ export default function ContactForm() {
           </div>
 
           {/* Submit */}
+          {submitError && <p className={errorClass}>{submitError}</p>}
           <button
             type="submit"
             disabled={isSubmitting}

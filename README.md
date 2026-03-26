@@ -1,4 +1,4 @@
-﻿# Braingo Agency Portfolio
+# Braingo Agency Portfolio
 
 > Digital | Software | AI | Data Solutions
 
@@ -64,21 +64,52 @@ public/
   logo-w.svg
 ```
 
-## Getting Started
+## Collaborator Setup
 
-1. Install dependencies:
+### Prerequisites
+
+- Node.js `20+` (LTS recommended)
+- npm `10+`
+- Git
+
+Check versions:
 
 ```bash
-npm install
+node -v
+npm -v
+git --version
 ```
 
-2. Create your local env file:
+### 1) Clone and install
+
+```bash
+git clone <your-repo-url>
+cd braingo
+npm ci
+```
+
+Use `npm install` if you are adding/updating dependencies. For normal onboarding, `npm ci` is preferred for consistent installs.
+
+### 2) Environment variables
+
+Create a local env file from the example:
+
+macOS/Linux:
 
 ```bash
 cp .env.example .env.local
 ```
 
-3. Start development server:
+Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+Note: `.env.example` is committed to Git on purpose for team onboarding.  
+If no variables are listed yet, keep the file as a placeholder and add new keys there whenever new env vars are introduced.
+
+### 3) Run locally
 
 ```bash
 npm run dev
@@ -88,10 +119,34 @@ Open `http://localhost:3000`.
 
 ## Scripts
 
-- `npm run dev` - start dev server
-- `npm run build` - production build
-- `npm run start` - run production server
-- `npm run lint` - run ESLint
+- `npm run dev`: Start the Next.js development server
+- `npm run build`: Build for production
+- `npm run start`: Start the production server (after `build`)
+- `npm run lint`: Run ESLint
+
+## Collaboration Workflow
+
+1. Create a branch from `main`:
+
+```bash
+git checkout -b feat/short-description
+```
+
+2. Make changes and verify locally:
+
+```bash
+npm run lint
+npm run build
+```
+
+3. Commit with a clear message and open a PR.
+
+4. Keep your branch up to date:
+
+```bash
+git fetch origin
+git rebase origin/main
+```
 
 ## Contact and Agency Info
 
@@ -110,13 +165,29 @@ Key places to update content:
 
 ## Contact Form Integration (optional)
 
-The contact form currently uses a mock async submit flow in `ContactForm.tsx`.
+The contact form is integrated via `POST /api/contact` in:
 
-To connect real email delivery, add an API route and provider (for example Resend), then post form data to that endpoint.
+- `src/app/api/contact/route.ts`
 
-Example destination email:
+Provider used: Nodemailer (`nodemailer` package) over SMTP.
 
-- `contact@braingo.net`
+Required environment variables:
+
+```env
+SMTP_HOST=smtp.example.com
+SMTP_PORT=465
+SMTP_SECURE=true
+SMTP_USER=your_smtp_username
+SMTP_PASS=your_smtp_password
+CONTACT_FROM_EMAIL=contact@braingo.net
+CONTACT_TO_EMAIL=contact@braingo.net
+```
+
+Behavior:
+
+- Client form submits to `/api/contact`
+- API route validates input and sends email through your SMTP server
+- User sees success/error feedback directly in the form UI
 
 ## Deployment
 

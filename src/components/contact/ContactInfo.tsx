@@ -11,7 +11,7 @@ const info = [
   {
     icon: MapPin,
     label: 'Location',
-    value: 'Algiers, Algeria',
+    value: 'Paris, France',
     href: null,
   },
   {

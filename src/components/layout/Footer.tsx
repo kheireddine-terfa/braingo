@@ -80,8 +80,8 @@ export default function Footer() {
               className="text-sm leading-relaxed mb-6"
               style={{ color: 'rgba(255,255,255,0.5)' }}
             >
-              Building intelligent digital products that scale. Based in
-              Algeria, serving clients worldwide.
+              Building intelligent digital products that scale.serving clients
+              worldwide.
             </p>
             <div className="flex items-center gap-3">
               {socials.map(({ label, href, icon }) => (
@@ -163,7 +163,7 @@ export default function Footer() {
                 contact@braingo.net
               </a>
               <p className="text-sm" style={{ color: 'rgba(255,255,255,0.5)' }}>
-                Algiers, Algeria
+                Paris, France
               </p>
             </div>
             <Link

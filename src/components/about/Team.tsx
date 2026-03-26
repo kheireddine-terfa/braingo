@@ -38,12 +38,12 @@ export default function Team() {
               className="group relative rounded-2xl overflow-hidden bg-surface-1 border border-white/8 hover:border-white/20 transition-all duration-300"
             >
               {/* Avatar */}
-              <div className="relative h-56 overflow-hidden">
+              <div className="relative h-64 overflow-hidden">
                 <Image
                   src={member.avatar}
                   alt={member.name}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  className={`object-cover object-[center_10%] group-hover:scale-105 transition-transform duration-500 `}
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-surface-1 via-transparent to-transparent" />
               </div>
