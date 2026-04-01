@@ -9,7 +9,7 @@ import CTA from '@/components/home/CTA'
 export const metadata: Metadata = {
   title: 'Braingo — Digital, Software, AI & Data Solutions',
   description:
-    'Braingo is a full-service digital agency building intelligent web, software, AI, and data products. Based in Algeria, serving clients worldwide.',
+    'Braingo is a full-service digital agency building intelligent web, software, AI, and data products.serving clients worldwide.',
 }
 
 export default function HomePage() {

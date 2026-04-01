@@ -17,7 +17,6 @@ export const metadata: Metadata = {
     'AI solutions',
     'software development',
     'data analytics',
-    'Algeria',
   ],
   authors: [{ name: 'Braingo Agency' }],
   openGraph: {

@@ -20,6 +20,24 @@ const TwitterIcon = () => (
 import SectionHeading from '@/components/ui/SectionHeading'
 import { team } from '@/data/team'
 
+const MAX_BIO_LENGTH = 110
+
+function getBioPreview(bio: string) {
+  const normalized = bio.trim()
+  if (normalized.length <= MAX_BIO_LENGTH) {
+    return { text: normalized, truncated: false }
+  }
+
+  const sliced = normalized.slice(0, MAX_BIO_LENGTH)
+  const lastSpace = sliced.lastIndexOf(' ')
+  const safeCut =
+    lastSpace > Math.floor(MAX_BIO_LENGTH * 0.6)
+      ? sliced.slice(0, lastSpace)
+      : sliced
+
+  return { text: `${safeCut.trimEnd()}...`, truncated: true }
+}
+
 export default function Team() {
   return (
     <section className="section-padding">
@@ -32,70 +50,114 @@ export default function Team() {
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-16">
-          {team.map((member) => (
-            <div
-              key={member.id}
-              className="group relative rounded-2xl overflow-hidden bg-surface-1 border border-white/8 hover:border-white/20 transition-all duration-300"
-            >
-              {/* Avatar */}
-              <div className="relative h-64 overflow-hidden">
-                <Image
-                  src={member.avatar}
-                  alt={member.name}
-                  fill
-                  className={`object-cover object-[center_10%] group-hover:scale-105 transition-transform duration-500 `}
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-surface-1 via-transparent to-transparent" />
-              </div>
+          {team.map((member) => {
+            const bioPreview = getBioPreview(member.bio)
 
-              {/* Info */}
-              <div className="p-5">
-                <h3 className="font-display font-bold text-white text-lg leading-tight">
-                  {member.name}
-                </h3>
-                <p className="text-accent text-xs font-mono mb-3">
-                  {member.role}
-                </p>
-                <p className="text-white/45 text-sm leading-relaxed mb-4">
-                  {member.bio}
-                </p>
+            return (
+              <div
+                key={member.id}
+                className="group relative rounded-2xl overflow-hidden bg-surface-1 border border-white/8 hover:border-white/20 transition-all duration-300"
+              >
+                {/* Avatar */}
+                <div className="relative h-64 overflow-hidden">
+                  <Image
+                    src={member.avatar}
+                    alt={member.name}
+                    fill
+                    className={`object-cover ${
+                      member.id === '1'
+                        ? 'object-[center_0%]'
+                        : 'object-[center_10%]'
+                    } group-hover:scale-105 transition-transform duration-500`}
+                  />
+                  <div className="absolute inset-0 bg-linear-to-t from-surface-1 via-transparent to-transparent" />
+                </div>
 
-                {/* Socials */}
-                <div className="flex items-center gap-2">
-                  {member.socials.linkedin && (
-                    <a
-                      href={member.socials.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-white/40 hover:text-accent hover:bg-white/10 transition-all"
+                {/* Info */}
+                <div className="p-5">
+                  <h3 className="font-display font-bold text-white text-lg leading-tight">
+                    {member.name}
+                  </h3>
+                  <p className="text-accent text-xs font-mono mb-3">
+                    {member.role}
+                  </p>
+
+                  <div className="group/bio relative mb-5 h-18 overflow-hidden">
+                    <p
+                      className={`text-white/45 text-sm leading-relaxed ${
+                        bioPreview.truncated ? 'pr-14' : ''
+                      }`}
+                      title={bioPreview.truncated ? member.bio : undefined}
                     >
-                      <LinkedinIcon />
-                    </a>
-                  )}
-                  {member.socials.github && (
-                    <a
-                      href={member.socials.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-white/40 hover:text-accent hover:bg-white/10 transition-all"
-                    >
-                      <GithubIcon />
-                    </a>
-                  )}
-                  {member.socials.twitter && (
-                    <a
-                      href={member.socials.twitter}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-white/40 hover:text-accent hover:bg-white/10 transition-all"
-                    >
-                      <TwitterIcon />
-                    </a>
-                  )}
+                      {bioPreview.text}
+                    </p>
+
+                    {bioPreview.truncated && (
+                      <>
+                        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-7 bg-linear-to-t from-surface-1 to-transparent" />
+
+                        <span className="pointer-events-none absolute bottom-0 right-0 flex items-center gap-1 rounded-tl-lg bg-surface-1/95 px-2 py-1 text-[10px] font-mono uppercase tracking-[0.08em] text-white/70">
+                          <span className="h-1 w-1 rounded-full bg-white/65" />
+                          <span className="h-1 w-1 rounded-full bg-white/55" />
+                          <span className="h-1 w-1 rounded-full bg-white/45" />
+                          more
+                        </span>
+
+                        <div className="pointer-events-none absolute inset-0 z-10 rounded-md border border-white/10 bg-surface-1/95 px-2 py-1 text-xs leading-relaxed text-white/80 opacity-0 shadow-lg transition-opacity duration-200 group-hover/bio:opacity-100">
+                          {member.bio}
+                        </div>
+                      </>
+                    )}
+                  </div>
+
+                  {/* Socials */}
+                  <div className="mt-1 border-t border-white/8 pt-4">
+                    <div className="mb-2 text-[10px] font-mono uppercase tracking-[0.08em] text-white/35">
+                      Connect
+                    </div>
+                    <div className="flex items-center gap-2.5">
+                      {member.socials.linkedin && (
+                        <a
+                          href={member.socials.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={`${member.name} on LinkedIn`}
+                          aria-label={`${member.name} on LinkedIn`}
+                          className="h-9 w-9 rounded-xl border border-white/10 bg-white/6 text-white/45 shadow-sm flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/35 hover:bg-white/10 hover:text-accent"
+                        >
+                          <LinkedinIcon />
+                        </a>
+                      )}
+                      {member.socials.github && (
+                        <a
+                          href={member.socials.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={`${member.name} on GitHub`}
+                          aria-label={`${member.name} on GitHub`}
+                          className="h-9 w-9 rounded-xl border border-white/10 bg-white/6 text-white/45 shadow-sm flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/35 hover:bg-white/10 hover:text-accent"
+                        >
+                          <GithubIcon />
+                        </a>
+                      )}
+                      {member.socials.twitter && (
+                        <a
+                          href={member.socials.twitter}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={`${member.name} on X`}
+                          aria-label={`${member.name} on X`}
+                          className="h-9 w-9 rounded-xl border border-white/10 bg-white/6 text-white/45 shadow-sm flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/35 hover:bg-white/10 hover:text-accent"
+                        >
+                          <TwitterIcon />
+                        </a>
+                      )}
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>
